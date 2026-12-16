@@ -5,6 +5,18 @@ namespace UnitTests;
 
 public class TimeslotApplySlotTests
 {
+    [Theory]
+    [InlineData(10, 12, 1)]
+    [InlineData(-2, 0, 1)]
+    [InlineData(5, 5, 1)]
+    [InlineData(3, 7, 0)]
+    public void NoOverlapOrNoChangePreservesRange(int from, int to, int delta)
+    {
+        var slots = new Slots<int>(0, 10, 4);
+        slots.ApplySlot(from, to, delta);
+        Assert.Equal(new Slot<int>(0, 10, 4), Assert.Single(slots));
+    }
+
     [Fact]
     public void Test1()
     {
