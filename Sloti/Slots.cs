@@ -22,15 +22,17 @@ public partial class Slots<T> where T: IComparable<T>
 
         if (slot.From.CompareTo(slot.To) > 0) throw new ArgumentException("from must be before to argument");
 
+        if (slot.From.CompareTo(slot.To) == 0 || slot.Value == 0) return;
+
         // never be null due to design
         var node = _internalList.First!;
 
         // early return if the slot is before the range
-        if (node.Value.From.CompareTo(slot.To) > 0) return;
+        if (node.Value.From.CompareTo(slot.To) >= 0) return;
 
         // early return if the slot is behind the last node
         var last = _internalList.Last!;
-        if (last.Value.To.CompareTo(slot.From) < 0) return;
+        if (last.Value.To.CompareTo(slot.From) <= 0) return;
 
         // skip all nodes that are before the beginning of the slot and are not affected
         while (node?.Value.To.CompareTo(slot.From) <= 0) node = node.Next;
